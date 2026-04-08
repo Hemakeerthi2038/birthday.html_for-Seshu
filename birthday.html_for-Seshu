@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <title>Surprise for Seshu!</title>
+    <style>
+        body { background-color: #0d1117; color: #58a6ff; font-family: 'Courier New', monospace; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; margin: 0; }
+        #code-terminal { width: 80%; max-width: 600px; }
+        .cursor { border-right: 2px solid #58a6ff; animation: blink 0.7s infinite; }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+        #surprise-box { display: none; text-align: center; animation: fadeIn 2s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.5); } to { opacity: 1; transform: scale(1); } }
+        h1 { color: #ff69b4; text-shadow: 0 0 10px #ff69b4; font-size: 3rem; }
+        .cake { font-size: 5rem; }
+    </style>
+</head>
+<body>
+
+    <div id="code-terminal"><span id="typewriter"></span><span class="cursor"></span></div>
+
+    <div id="surprise-box">
+        <div class="cake">🎂</div>
+        <h1>Happy Birthday Seshu ❣️✨</h1>
+        <p style="color: white; font-size: 1.2rem;">Nuvvu naaku dhorakadam na luck Nana!</p>
+    </div>
+
+    <script>
+        const text = "System.out.println('Executing Surprise...'); \n loading memories... \n access_granted = true; \n start_birthday_mode();";
+        let i = 0;
+        const speed = 70;
+
+        function typeWriter() {
+            if (i < text.length) {
+                document.getElementById("typewriter").innerHTML += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, speed);
+            } else {
+                setTimeout(() => {
+                    document.getElementById("code-terminal").style.display = "none";
+                    document.getElementById("surprise-box").style.display = "block";
+                }, 1000);
+            }
+        }
+        typeWriter();
+    </script>
+</body>
+</html>
